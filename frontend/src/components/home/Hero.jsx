@@ -9,16 +9,16 @@ import {
   ChevronRight,
 } from "lucide-react";
 
-import image1 from "../assets/hero/image1.jpg";
-import image2 from "../assets/hero/image2.jpg";
-import image3 from "../assets/hero/image3.jpg";
-import image4 from "../assets/hero/image4.jpg";
-import image5 from "../assets/hero/image5.jpg";
-import image6 from "../assets/hero/image6.jpg";
-import image7 from "../assets/hero/image7.jfif";
-import image8 from "../assets/hero/image8.jfif";
-import image9 from "../assets/hero/image9.jpg";
-import image10 from "../assets/hero/image10.jfif";
+import image1 from "../../assets/hero/image1.jpg";
+import image2 from "../../assets/hero/image2.jpg";
+import image3 from "../../assets/hero/image3.jpg";
+import image4 from "../../assets/hero/image4.jpg";
+import image5 from "../../assets/hero/image5.jpg";
+import image6 from "../../assets/hero/image6.jpg";
+import image7 from "../../assets/hero/image7.jfif";
+import image8 from "../../assets/hero/image8.jfif";
+import image9 from "../../assets/hero/image9.jpg";
+import image10 from "../../assets/hero/image10.jfif";
 
 const slides = [
   {
