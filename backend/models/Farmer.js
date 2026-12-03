@@ -19,19 +19,32 @@ const farmerSchema = new mongoose.Schema(
 
     phone: {
       type: String,
-      required: true,
+      default: "",
       trim: true,
     },
 
     password: {
       type: String,
-      required: true,
       select: false,
+      required: function () {
+        return !this.googleId;
+      },
+    },
+
+    googleId: {
+      type: String,
+      unique: true,
+      sparse: true,
+    },
+
+    profilePicture: {
+      type: String,
+      default: "",
     },
 
     country: {
       type: String,
-      required: true,
+      default: "",
       trim: true,
     },
 
@@ -48,13 +61,15 @@ const farmerSchema = new mongoose.Schema(
 
 // Hash password before saving
 farmerSchema.pre("save", async function () {
-  if (!this.isModified("password")) return;
+  if (!this.isModified("password") || !this.password) return;
 
   this.password = await bcrypt.hash(this.password, 12);
 });
 
 // Compare login password
 farmerSchema.methods.comparePassword = async function (enteredPassword) {
+  if (!this.password) return false;
+
   return bcrypt.compare(enteredPassword, this.password);
 };
 

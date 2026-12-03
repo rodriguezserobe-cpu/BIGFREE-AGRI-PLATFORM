@@ -1,5 +1,6 @@
 import { Leaf, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -24,6 +25,7 @@ export default function Navbar() {
             <h1 className="text-lg font-extrabold tracking-tight text-heading leading-tight">
               BIGFREE
             </h1>
+
             <p className="text-[9px] tracking-[2.5px] font-bold text-brand-500">
               AGRI PLATFORM
             </p>
@@ -36,7 +38,11 @@ export default function Navbar() {
             <a
               key={link.name}
               href={link.href}
-              className={`px-5 py-2.5 rounded-full whitespace-nowrap text-sm font-semibold transition-all duration-300 ${index === 0 ? "bg-green-700 text-white shadow-sm" : "text-green-900 hover:bg-white hover:text-green-700"}`}
+              className={`px-5 py-2.5 rounded-full whitespace-nowrap text-sm font-semibold transition-all duration-300 ${
+                index === 0
+                  ? "bg-green-700 text-white shadow-sm"
+                  : "text-green-900 hover:bg-white hover:text-green-700"
+              }`}
             >
               {link.name}
             </a>
@@ -45,19 +51,19 @@ export default function Navbar() {
 
         {/* DESKTOP ACTIONS */}
         <div className="hidden lg:flex items-center gap-5">
-          <a
-            href="/login"
+          <Link
+            to="/login"
             className="text-sm font-semibold text-heading hover:text-brand-500 transition"
           >
             Sign In
-          </a>
+          </Link>
 
-          <a
-            href="/register"
+          <Link
+            to="/register"
             className="bg-brand-500 hover:bg-brand-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition shadow-sm"
           >
             Get Started
-          </a>
+          </Link>
         </div>
 
         {/* MOBILE MENU BUTTON */}
@@ -86,21 +92,21 @@ export default function Navbar() {
           ))}
 
           <div className="flex items-center gap-3 mt-4 pt-4 border-t border-border">
-            <a
-              href="/login"
+            <Link
+              to="/login"
               onClick={() => setMobileOpen(false)}
               className="flex-1 text-center border border-border py-3 rounded-xl text-sm font-semibold text-heading"
             >
               Sign In
-            </a>
+            </Link>
 
-            <a
-              href="/register"
+            <Link
+              to="/register"
               onClick={() => setMobileOpen(false)}
               className="flex-1 text-center bg-brand-500 text-white py-3 rounded-xl text-sm font-semibold"
             >
               Get Started
-            </a>
+            </Link>
           </div>
         </div>
       )}
